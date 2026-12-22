@@ -1,0 +1,64 @@
+{
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db",
+  "sourceCommit": "7e6a1653d2c7e2a73f46b82a9667e7dadee680fe",
+  "readAt": "2026-12-22T23:21:23.401Z",
+  "ledgers": [
+    66138032,
+    66138055
+  ],
+  "listed": 439,
+  "read": 439,
+  "failed": 0,
+  "groups": {
+    "built-in": {
+      "contracts": 3,
+      "builds": 0,
+      "deciders": 0
+    },
+    "contract": {
+      "contracts": 5,
+      "builds": 5,
+      "deciders": 3
+    },
+    "no-instruction": {
+      "contracts": 150,
+      "builds": 32,
+      "deciders": 0
+    },
+    "replaces:1": {
+      "contracts": 48,
+      "builds": 31,
+      "deciders": 21
+    },
+    "replaces:2": {
+      "contracts": 4,
+      "builds": 4,
+      "deciders": 4
+    },
+    "replaces:3": {
+      "contracts": 1,
+      "builds": 1,
+      "deciders": 1
+    },
+    "replaces:4": {
+      "contracts": 6,
+      "builds": 4,
+      "deciders": 6
+    },
+    "starts:1": {
+      "contracts": 11,
+      "builds": 9,
+      "deciders": 8
+    },
+    "starts:2": {
+      "contracts": 205,
+      "builds": 4,
+      "deciders": 1
+    },
+    "unknown": {
+      "contracts": 6,
+      "builds": 6,
+      "deciders": 0
+    }
+  }
+}
