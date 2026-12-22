@@ -1,0 +1,17 @@
+# Linchpin
+
+> See how many signatures it takes to replace a Stellar contract’s code, straight from the network.
+
+A Stellar contract can swap its own code and keep the same address. Linchpin simulates the contract's own upgrade function with the code it already runs, reads which accounts the network says must approve, and counts the fewest signatures that are enough. It never signs or sends a transaction.
+
+## Proof
+
+- [Reflector price oracle, mainnet](/c/CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M): 4 signatures are enough
+- [Blend backstop, mainnet](/c/CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7): the code cannot be replaced
+- [Our demo vault, testnet](/c/CAQQ4ZA77LYNOZ2L63S6ESQPBSSIGXOB3CGDORHTCZ7TBD45F7XQGSAL): 1 signature is enough
+- [Source, tests and testnet transactions](https://github.com/promise-paula/linchpin)
+
+## Limits
+
+- The count is enough, not a proven minimum.
+- The guard contract is on testnet only and has not been audited.

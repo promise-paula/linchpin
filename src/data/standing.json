@@ -1,0 +1,12 @@
+{
+  "network": "testnet",
+  "deployedAt": "2026-12-22T23:26:03.560Z",
+  "vault": {
+    "contract": "CAQQ4ZA77LYNOZ2L63S6ESQPBSSIGXOB3CGDORHTCZ7TBD45F7XQGSAL",
+    "deployedIn": "0af864b62acea460b85f3ef173ff25d09547d282c17ca49a1dd420a288ac88a2"
+  },
+  "guard": {
+    "contract": "CAICDUKN33KVRRK2FHJUVPI4J3WHXPE4GSMILRKHDTNUXT472LXSALLX",
+    "deployedIn": "e0972691329c2f314fdc764895b6d7797402af189fa1b932fd232b37ef82df60"
+  }
+}

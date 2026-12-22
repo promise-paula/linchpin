@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/*
+ * Tokens: the only place raw colours and sizes live. The world is painted machinery:
+ * coach green, cream lining and one signal orange, which always means a signature.
+ * The drawing's colours are repeated in src/lib/palette.ts for link previews, and a
+ * test keeps the two equal.
+ */
+@theme static {
+  /* Type: rem floors and ceilings, fluid between a 375 px phone and a 1440 px desktop. */
+  --text-display: clamp(2rem, 1.5rem + 2.1vw, 3.375rem);
+  --text-display--line-height: 1.06;
+  --text-figure: clamp(7.5rem, 5.4rem + 9vw, 14rem);
+  --text-figure--line-height: 0.78;
+  --text-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --text-h1--line-height: 1.12;
+  --text-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.625rem);
+  --text-h2--line-height: 1.14;
+  --text-h3: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
+  --text-h3--line-height: 1.25;
+  --text-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lede--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --font-serif: var(--font-besley), Georgia, serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, monospace;
+
+  /* The painted ground, and what is written on it. */
+  --color-field: #17402f;
+  --color-field-deep: #0c251b;
+  --color-field-line: #7f9a86;
+  --color-on-field: #f6ebd0;
+  --color-on-field-muted: #c5cfb4;
+
+  /* The page under it. */
+  --color-page: #f6ebd0;
+  --color-page-raised: #fff8e6;
+  --color-text: #17301f;
+  --color-text-muted: #4b5b48;
+  --color-border: #7c7d5f; /* controls: 3:1 on the page */
+  --color-divider: #d9caa0; /* decorative lines only */
+
+  /* Pin orange is a signature. The deep tone carries it on cream, where orange is too pale. */
+  --color-pin: #ff6b35;
+  --color-pin-shade: #c9431a;
+  --color-pin-deep: #a93410;
+  --color-on-pin: #1c1208;
+
+  /* The drawing. */
+  --color-cream: #f6ebd0;
+  --color-cream-shade: #cbb98c;
+  --color-cream-light: #fff8e6;
+  --color-steel: #8fa69a;
+  --color-steel-shade: #5f786c;
+  --color-steel-light: #c6d5cb;
+  --color-swapped: #b3372b;
+  --color-swapped-shade: #7c211a;
+  --color-swapped-light: #d9604f;
+
+  --container-page: 84rem;
+  --radius-control: 3px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-field);
+  }
+
+  body {
+    background: var(--color-page);
+    color: var(--color-text);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Inputs at 16 px, or iOS zooms the page on focus. */
+  input {
+    font-size: max(1rem, 100%);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .gutter {
+    margin-inline: auto;
+    max-width: var(--container-page);
+    padding-inline: clamp(1rem, 4vw, 3.5rem);
+  }
+
+  .section {
+    padding-block: clamp(3.5rem, 2.5rem + 4.5vw, 7rem);
+  }
+
+  .button {
+    min-height: 3.25rem;
+    border-radius: var(--radius-control);
+    padding-inline: 1.5rem;
+    font-weight: 800;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      transform 150ms;
+  }
+
+  .button:active {
+    transform: translateY(1px);
+  }
+
+  .button-pin {
+    background: var(--color-pin);
+    color: var(--color-on-pin);
+  }
+
+  .button-line {
+    box-shadow: inset 0 0 0 2px var(--color-on-field);
+    color: var(--color-on-field);
+  }
+
+  .button-line:disabled {
+    box-shadow: inset 0 0 0 2px var(--color-field-line);
+    color: var(--color-on-field-muted);
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    .button:not(:disabled):hover {
+      background: var(--color-on-field);
+      color: var(--color-field-deep);
+    }
+  }
+
+  /* The pins go in one at a time, so the count is seen being made. */
+  .rig-count [data-rig="pin"] {
+    animation: pin-in 420ms cubic-bezier(0.3, 0.9, 0.3, 1) backwards;
+  }
+
+  @keyframes pin-in {
+    from {
+      transform: translateY(-190px);
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+
+  .rig-wait [data-rig="wheel"] {
+    animation: wait 1.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes wait {
+    to {
+      transform: translateX(-14px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rig-count [data-rig="pin"],
+    .rig-wait [data-rig="wheel"] {
+      animation: none;
+    }
+  }
+}

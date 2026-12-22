@@ -1,0 +1,19 @@
+title = "Linchpin secrets scan"
+
+[extend]
+useDefault = true
+
+# Stellar secret keys, which the default rules do not know.
+[[rules]]
+id = "stellar-secret-key"
+description = "Stellar secret key"
+regex = '''\bS[A-D][A-Z2-7]{54}\b'''
+
+# Stellar account and contract addresses are public by design. The scan takes them for
+# API keys when the field that holds them is called "key".
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Stellar public addresses"
+regexTarget = "secret"
+regexes = ['''^[GC][A-D][A-Z2-7]{54}$''']

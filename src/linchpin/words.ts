@@ -1,7 +1,12 @@
 import type { Authority, Report, Route, Verdict } from "./types.ts";
 
 /** Every surface (web, command line, link previews) says a verdict in these words. */
-export type Wording = { figure: string; headline: string; detail: string };
+export type Wording = {
+  /** The count, where there is one. */
+  figure: string | null;
+  headline: string;
+  detail: string;
+};
 
 export function describe({ verdict }: Pick<Report, "verdict">): Wording {
   switch (verdict.kind) {
@@ -22,13 +27,13 @@ export function describe({ verdict }: Pick<Report, "verdict">): Wording {
     }
     case "contract":
       return {
-        figure: "C",
+        figure: null,
         headline: "Another contract decides.",
         detail: `Replacing this code needs approval from ${short(verdict.address)}, which has rules of its own.`,
       };
     case "locked":
       return {
-        figure: "0",
+        figure: null,
         headline: "Nobody can replace this code today.",
         detail: `The network asks for ${short(verdict.address)}, whose signers cannot reach its threshold. Bugs cannot be fixed either.`,
       };
@@ -41,18 +46,18 @@ export function describe({ verdict }: Pick<Report, "verdict">): Wording {
     case "fixed":
       return verdict.reason === "built-in"
         ? {
-            figure: "∞",
+            figure: null,
             headline: "This code is part of Stellar itself.",
             detail: "It is a built-in asset contract. Its issuer may still freeze or claw back balances.",
           }
         : {
-            figure: "∞",
+            figure: null,
             headline: "No number of signatures can replace this code.",
             detail: "It contains no instruction to change itself. What you read is what will run.",
           };
     case "unknown":
       return {
-        figure: "?",
+        figure: null,
         headline: "This code can be replaced, but Linchpin could not see by whom.",
         detail: "It contains the instruction to change itself, and no attempt to simulate that succeeded.",
       };
@@ -71,7 +76,10 @@ export function describeAuthority(a: Authority): string {
   const able = a.signers.filter((s) => s.weight > 0).length;
   if (a.signaturesNeeded === null) return "No set of its signers reaches the threshold.";
   if (able === 1) return "One key holds all the weight.";
-  return `Any ${a.signaturesNeeded} of ${able} signers, taking the heaviest first.`;
+  const even = new Set(a.signers.map((s) => s.weight).filter((w) => w > 0)).size === 1;
+  return even
+    ? `Any ${a.signaturesNeeded} of its ${able} signers can approve.`
+    : `${a.signaturesNeeded} of its ${able} signers can approve, if the heaviest sign.`;
 }
 
 /** Fewest signatures an attacker or a team would need, for a pass or fail check. */
