@@ -8,7 +8,7 @@ A Stellar contract can swap its own code and keep the same address. You read the
 
 Linchpin does. Paste a contract address and it answers with a number.
 
-**Live: LIVE_URL**
+**Live: [linchpin-eta.vercel.app](https://linchpin-eta.vercel.app)**
 
 ## Who it is for
 
@@ -20,8 +20,8 @@ Linchpin does. Paste a contract address and it answers with a number.
 
 No wallet, key or account needed.
 
-1. Open [Reflector's report](LIVE_URL/c/CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M). Reflector is a price oracle on mainnet, and any 4 of its 7 signers can replace its code.
-2. Open [our own demo vault's report](LIVE_URL/c/CAQQ4ZA77LYNOZ2L63S6ESQPBSSIGXOB3CGDORHTCZ7TBD45F7XQGSAL) on testnet. One signature is enough.
+1. Open [Reflector's report](https://linchpin-eta.vercel.app/c/CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M). Reflector is a price oracle on mainnet, and any 4 of its 7 signers can replace its code.
+2. Open [our own demo vault's report](https://linchpin-eta.vercel.app/c/CAQQ4ZA77LYNOZ2L63S6ESQPBSSIGXOB3CGDORHTCZ7TBD45F7XQGSAL) on testnet. One signature is enough.
 3. Press **Pull the pin** on the first page, then follow the three transactions under it.
 
 Or run the same check yourself. You need Node 22.18 or later and pnpm.
