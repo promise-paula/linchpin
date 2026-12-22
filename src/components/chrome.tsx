@@ -20,6 +20,9 @@ export function Header() {
             {label}
           </a>
         ))}
+        <Link href="/docs" className="inline-flex min-h-11 items-center hover:underline">
+          Docs
+        </Link>
         <a href={site.repo} className="inline-flex min-h-11 items-center hover:underline">
           Source
         </a>

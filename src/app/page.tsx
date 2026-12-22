@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AddressForm } from "@/components/address-form";
 import { CensusChart, listed, replaceable } from "@/components/census";
 import { Footer, Header } from "@/components/chrome";
+import { Code } from "@/components/code";
 import { Rig } from "@/components/rig";
 import { Swap } from "@/components/swap";
 import { ReadAt, VerdictWords } from "@/components/verdict";
@@ -214,13 +215,5 @@ function Build() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Code({ children }: { children: string }) {
-  return (
-    <pre tabIndex={0} className="mt-6 overflow-x-auto rounded-control bg-field p-4 font-mono text-small text-on-field sm:p-5">
-      <code>{children}</code>
-    </pre>
   );
 }

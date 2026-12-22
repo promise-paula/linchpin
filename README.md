@@ -10,6 +10,8 @@ Linchpin does. Paste a contract address and it answers with a number.
 
 **Live: [linchpin-eta.vercel.app](https://linchpin-eta.vercel.app)**
 
+Docs: [linchpin-eta.vercel.app/docs](https://linchpin-eta.vercel.app/docs)
+
 ## Who it is for
 
 - **People about to deposit**, who want to know whether one key stands between their money and different code.
@@ -39,6 +41,7 @@ pnpm linchpin CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M
 | `pnpm demo` | Creates accounts on testnet and runs the whole story below, with real transactions. |
 | `pnpm census` | Repeats the count across 439 listed contracts. |
 | `pnpm test` | Runs the TypeScript tests. No network needed. |
+| `pnpm run ci` | Runs every check on a clean copy of the last commit. Needs Rust and gitleaks too. |
 | `cd contracts && cargo test` | Runs the contract tests. No network needed. |
 | `pnpm dev` | Runs the site locally. |
 

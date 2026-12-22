@@ -9,6 +9,7 @@
     "lint": "eslint --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "ci": "scripts/ci.sh",
     "linchpin": "node src/cli/main.ts",
     "census": "node src/cli/census.ts",
     "demo": "node src/cli/demo.ts"
