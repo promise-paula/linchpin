@@ -415,6 +415,10 @@
     line-height: 1;
   }
 
+  .counter-drum span::before {
+    content: attr(data-digit);
+  }
+
   /* While waiting, digits run past without stopping on one. */
   .bay[data-waiting] .counter-drum {
     animation: counter-run 900ms linear infinite;

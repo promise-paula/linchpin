@@ -27,13 +27,19 @@ No wallet, key or account needed.
 3. Open **Raw evidence** on either report to see what the network itself returned.
 4. Press **Pull the pin** on the first page, then follow the three transactions under it.
 
-Or run the same check yourself. You need Node 22.18 or later and pnpm.
+## How to run
+
+You need Node 22.18 or later and pnpm. There are no environment variables, keys or accounts to set up.
 
 ```bash
 git clone https://github.com/promise-paula/linchpin && cd linchpin
 pnpm install
 pnpm linchpin CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M
 ```
+
+That asks mainnet and answers in the terminal. For the site, run `pnpm dev` and open http://localhost:3000.
+
+Nothing is mocked. Every report is read from the network, and the site keeps an answer for about a minute. Two things are saved rather than live, and both show their date: the count of 439 contracts below, and the example on the first page if testnet does not answer.
 
 | Command | What it does |
 | --- | --- |
@@ -79,6 +85,14 @@ On 22 December 2026 we asked the question of all 439 mainnet contracts in the [S
 Those 48 are controlled by 21 accounts. Of the 216, 205 belong to one family of contracts that share a single account needing two signatures. The list covers known projects, not all of Stellar.
 
 We publish totals and not names. A list of single-key contracts would help a thief before it helped a user.
+
+## Why it is worth having
+
+**Who would use it.** The Stellar Development Foundation's own [DeFi security standards](https://stellar.org/blog/ecosystem/stellar-defi-security-standards-and-best-practices) warn about "an upgrade path that can replace the contract logic users are trusting", and ask teams for "multisig with meaningful thresholds". Until now a depositor could not check whether a team had done it without reading the code and the ledger by hand. A team can also put `--at-least 2` in its build, so the answer never slips back to one.
+
+**What is new.** The Stellar tools we found either rehearse an upgrade you are about to make or list admins collected by hand. Linchpin starts from any deployed contract, with no source code and no help from its team, and gets the answer by running the contract's own upgrade function against the live network. We found no other tool that does this.
+
+**What it needs from Stellar.** Simulation that records which addresses must authorize a call, the `executable_update` event, interfaces stored on the ledger, and accounts with weighted signers. The answer depends on all four.
 
 ## How it works
 

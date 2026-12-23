@@ -79,7 +79,8 @@ function Counter({ id, figure, waiting, animated }: { id: string; figure: string
         }}
       >
         {cells.map((n) => (
-          <span key={n}>{n}</span>
+          // Drawn by the stylesheet, so a reader of the page's text gets the count once, not every digit on the drum.
+          <span key={n} data-digit={n} />
         ))}
       </div>
     </div>
