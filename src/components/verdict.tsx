@@ -1,45 +1,74 @@
 import type { ReactNode } from "react";
-import { Rig, rigFor } from "@/components/rig";
+import { Machine } from "@/components/machine";
+import { rigFor } from "@/components/rig";
 import { describe, utc } from "@/linchpin/words";
-import type { Report } from "@/linchpin/types";
+import type { Report, Route } from "@/linchpin/types";
 
-/** The wheel, the count and the sentence. The same block on the first screen and on every report. */
-export function VerdictWords({ report, as: Heading = "h2", size, children }: { report: Report; as?: "h1" | "h2"; size?: string; children?: ReactNode }) {
+/** The machine showing one report. The same on the first screen and on every report. */
+export function Verdict({ report, id, as: Heading = "h2", tag, pullable }: { report: Report; id: string; as?: "h1" | "h2"; tag?: string; pullable?: boolean }) {
   const { figure, headline, detail } = describe(report);
   return (
-    <div className="flex items-start gap-5 sm:gap-7">
-      {figure && (
-        <span aria-hidden="true" className="-ml-[0.04em] shrink-0 text-figure font-extrabold tracking-tighter">
-          {figure}
-        </span>
-      )}
-      <div className="min-w-0">
-        <Heading className={`max-w-[18ch] ${size ?? (figure ? "text-h2" : "text-h1")}`}>
-          {figure && headline.startsWith(figure) ? (
-            <>
-              <span className="sr-only">{figure}</span>
-              {headline.slice(figure.length)}
-            </>
-          ) : (
-            headline
-          )}
-        </Heading>
-        <p className="mt-2 max-w-[44ch] text-on-field-muted">{detail}</p>
-        {children}
-      </div>
-    </div>
+    <Machine id={id} state={rigFor(report.verdict)} figure={figure} tag={tag} pullable={pullable} plate={<Facts report={report} brief={pullable} />}>
+      <Heading className={figure ? "max-w-[17ch] text-h3 @max-[20rem]:text-[1.0625rem]" : "max-w-[18ch] text-h2"}>
+        {figure && headline.startsWith(figure) ? (
+          <>
+            <span className="sr-only">{figure}</span>
+            {headline.slice(figure.length)}
+          </>
+        ) : (
+          headline
+        )}
+      </Heading>
+      {!figure && <p className="mt-2 max-w-[46ch] text-on-field-muted">{detail}</p>}
+    </Machine>
   );
 }
 
-export function VerdictRig({ report, id }: { report: Report; id: string }) {
-  return <Rig id={id} state={rigFor(report.verdict)} className="rig-count block h-auto w-full overflow-visible" />;
+/** The route the verdict is about: the easiest one to its count. */
+export function decidingRoute({ routes, verdict }: Report): Route | undefined {
+  if (!("effect" in verdict)) return routes[0];
+  return (
+    routes.find(
+      (r) =>
+        r.effect === verdict.effect &&
+        (verdict.kind !== "signatures" || r.authorities.reduce((n, a) => n + (a.kind === "account" ? (a.signaturesNeeded ?? 0) : 0), 0) === verdict.count),
+    ) ?? routes[0]
+  );
 }
 
-export function ReadAt({ report }: { report: Report }) {
+/** Brief drops everything but the reading itself on a phone, where the counter already says one. */
+function Facts({ report, brief }: { report: Report; brief?: boolean }) {
+  const accounts = decidingRoute(report)?.authorities.filter((a) => a.kind === "account") ?? [];
+  const one = accounts.length === 1 ? accounts[0]! : null;
+  const signers = one?.signers.filter((s) => s.weight > 0) ?? [];
+  const weights = [...new Set(signers.map((s) => s.weight))];
+  const extra = brief ? "max-sm:hidden" : "";
   return (
-    <>
-      {report.network} ledger {report.ledger.toLocaleString("en-US")},{" "}
-      <time dateTime={report.readAt}>{utc(Date.parse(report.readAt) / 1000)}</time>
-    </>
+    <dl className="flex flex-wrap gap-x-7 gap-y-3 text-small">
+      {one && <Fact term="Weight needed" className={extra}>{Math.max(1, one.threshold)}</Fact>}
+      {one && (
+        <Fact term={signers.length === 1 ? "Signer" : "Signers"} className={extra}>
+          {signers.length}
+          <span className="font-normal text-on-field-muted">
+            {weights.length === 1 ? `, weight ${weights[0]}${signers.length > 1 ? " each" : ""}` : ", different weights"}
+          </span>
+        </Fact>
+      )}
+      <Fact term="Read at" termClass={extra}>
+        {report.network === "mainnet" ? "Mainnet" : "Testnet"} ledger {report.ledger.toLocaleString("en-US")}
+        <span className="block font-normal text-on-field-muted">
+          <time dateTime={report.readAt}>{utc(Date.parse(report.readAt) / 1000)}</time>
+        </span>
+      </Fact>
+    </dl>
+  );
+}
+
+function Fact({ term, children, className, termClass = "" }: { term: string; children: ReactNode; className?: string; termClass?: string }) {
+  return (
+    <div className={className}>
+      <dt className={`text-on-field-muted ${termClass}`}>{term}</dt>
+      <dd className="font-semibold tabular-nums">{children}</dd>
+    </div>
   );
 }

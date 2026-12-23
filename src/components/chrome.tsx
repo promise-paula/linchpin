@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Rig } from "@/components/rig";
+import standing from "@/data/standing.json";
+import { explorer } from "@/lib/explorer";
 import site from "@/lib/site.json";
 
 const nav = [
@@ -40,18 +43,58 @@ function Mark() {
   );
 }
 
+const groups = [
+  {
+    title: "Use it",
+    links: [
+      { href: "/docs", label: "Docs" },
+      { href: "/docs#ci", label: "Fail a build" },
+      { href: "/docs#limits", label: "Know the limits" },
+    ],
+  },
+  {
+    title: "Check us",
+    links: [
+      { href: site.repo, label: "Source code" },
+      { href: `/c/${standing.vault.contract}`, label: "Our demo vault" },
+      { href: explorer("testnet", "contract", standing.guard.contract), label: "Guard on testnet" },
+    ],
+  },
+];
+
+/** The page ends where the story does: the wheel goes back on, and the pin goes in. */
 export function Footer() {
   return (
-    <footer className="bg-field text-on-field">
-      <div className="gutter flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between">
-        <p className="max-w-[44ch] text-h3 font-extrabold">{site.thesis}</p>
-        <p className="max-w-[44ch] text-small text-on-field-muted">
-          Linchpin only reads and simulates. It never asks for a key and never sends a transaction for you.{" "}
-          <a href={site.repo} className="text-on-field underline">
-            Read the source
-          </a>
-          , MIT licensed.
-        </p>
+    <footer className="foot">
+      <div className="gutter grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="relative z-1 pt-12 lg:py-16">
+          <p className="max-w-[24ch] font-serif text-h2 font-extrabold tracking-tight text-balance">{site.thesis}</p>
+          <Link href="/#address" className="key mt-7">
+            Check a contract
+          </Link>
+          <nav aria-label="Footer" className="mt-9 flex flex-wrap gap-x-14 gap-y-6">
+            {groups.map(({ title, links }) => (
+              <div key={title}>
+                <p className="text-small text-on-field-muted">{title}</p>
+                <ul>
+                  {links.map(({ href, label }) => (
+                    <li key={label}>
+                      <Link href={href} className="inline-flex min-h-11 items-center font-semibold hover:underline">
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <p className="mt-6 max-w-[46ch] text-small text-on-field-muted">
+            Linchpin only reads and simulates. It never asks for a key and never sends a transaction for you. MIT licensed.
+          </p>
+        </div>
+        <div className="foot-scene">
+          <Rig id="foot" state={{ kind: "pins", count: 1, delayed: false }} className="story-swap block h-auto w-full overflow-visible" />
+        </div>
       </div>
     </footer>
   );

@@ -30,6 +30,8 @@ export type Simulation =
       ok: true;
       /** Addresses the network says must authorize the call. */
       authorizers: string[];
+      /** The network's authorization entries, in SEP-51 JSON, one per authorizer. */
+      auth: unknown[];
       /** Contracts whose code the call replaced. */
       replaced: string[];
       /** An `effective_time`-style value the contract announced, in Unix seconds. */
@@ -149,9 +151,11 @@ export class RpcLedger implements Ledger {
     const result = await this.ask((s) => s.simulateTransaction(tx));
     if (rpc.Api.isSimulationError(result)) return { ok: false, reason: firstLine(result.error) };
     const events = toJson(result.events) as EventJson[];
+    const auth = toJson(result.result?.auth ?? []) as AuthJson[];
     return {
       ok: true,
-      authorizers: (toJson(result.result?.auth ?? []) as AuthJson[]).map((a) => authorizer(a.credentials)),
+      authorizers: auth.map((a) => authorizer(a.credentials)),
+      auth,
       replaced: events.filter(isCodeReplacement).map((e) => e.event.contract_id ?? ""),
       earliest: announcedTime(events),
     };

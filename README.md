@@ -2,7 +2,7 @@
 
 **See how many signatures it takes to replace a Stellar contract’s code, straight from the network.**
 
-![A wheel held on its axle by four orange pins, one for each signature](docs/images/report.png)
+![A report: a wheel held on its axle by four orange pins, and a counter that reads 4](docs/images/report.png)
 
 A Stellar contract can swap its own code and keep the same address. You read the code, you trust it, you deposit, and then whoever holds the upgrade key can put different code there. Neither the address nor the code tells you how many people have to agree before that happens.
 
@@ -24,7 +24,8 @@ No wallet, key or account needed.
 
 1. Open [Reflector's report](https://linchpin-eta.vercel.app/c/CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M). Reflector is a price oracle on mainnet, and any 4 of its 7 signers can replace its code.
 2. Open [our own demo vault's report](https://linchpin-eta.vercel.app/c/CAQQ4ZA77LYNOZ2L63S6ESQPBSSIGXOB3CGDORHTCZ7TBD45F7XQGSAL) on testnet. One signature is enough.
-3. Press **Pull the pin** on the first page, then follow the three transactions under it.
+3. Open **Raw evidence** on either report to see what the network itself returned.
+4. Press **Pull the pin** on the first page, then follow the three transactions under it.
 
 Or run the same check yourself. You need Node 22.18 or later and pnpm.
 

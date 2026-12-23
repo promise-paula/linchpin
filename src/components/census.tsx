@@ -44,7 +44,7 @@ export function CensusChart() {
                 {note && <span className="block text-small font-normal text-text-muted">{note}</span>}
               </th>
               <td className="flex items-center gap-3">
-                <span aria-hidden="true" className={`h-5 min-w-1 ${tones[tone]}`} style={{ width: `calc((100% - 3.5rem) * ${value / most})` }} />
+                <span aria-hidden="true" className={`weight fill h-5 min-w-1 ${tones[tone]}`} style={{ width: `calc((100% - 3.5rem) * ${value / most})` }} />
                 <span className="text-h3 font-extrabold tabular-nums">{value}</span>
               </td>
             </tr>

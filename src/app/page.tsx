@@ -1,12 +1,11 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { AddressForm } from "@/components/address-form";
 import { CensusChart, listed, replaceable } from "@/components/census";
 import { Footer, Header } from "@/components/chrome";
 import { Code } from "@/components/code";
 import { Rig } from "@/components/rig";
-import { Swap } from "@/components/swap";
-import { ReadAt, VerdictWords } from "@/components/verdict";
+import { Stage } from "@/components/report";
+import { Verdict } from "@/components/verdict";
 import standing from "@/data/standing.json";
 import { explorer } from "@/lib/explorer";
 import { readStanding } from "@/lib/read";
@@ -21,32 +20,18 @@ export default async function Home() {
         <Header />
       </div>
       <main>
-        <div className="overflow-x-clip bg-field text-on-field">
-          <div className="gutter grid pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-10 lg:pb-20">
-          <div className="pt-4 lg:pt-8">
-            <h1 className="max-w-[19ch] text-display">{site.thesis}</h1>
-            <p className="mt-5 max-w-[48ch] text-lede text-on-field-muted">
-              Many contracts can swap their own code and keep the same address. Linchpin rehearses that swap on the network, without
-              sending it, and counts who would have to sign.
+        <Stage machine={<Verdict report={report} id="hero" tag="Example: our own demo vault" pullable />}>
+          <div className="flex h-full flex-col lg:justify-center">
+            <h1 className="max-w-[17ch] text-display">See how many signatures it takes to replace a Stellar contract&rsquo;s code.</h1>
+            {/* Below the form on a phone, so the first screen ends with something to press. */}
+            <p className="order-last mt-7 max-w-[44ch] text-lede text-on-field-muted lg:order-none lg:mt-4">
+              Many contracts can swap their own code and keep the same address. Linchpin asks the network who would have to sign.
             </p>
-            <div className="mt-7 max-w-[38rem]">
+            <div className="mt-4 max-w-[36rem] lg:mt-7">
               <AddressForm />
             </div>
           </div>
-          <section aria-label="Example" data-signature className="mt-4 min-w-0">
-            <Swap>
-              <VerdictWords report={report} size="text-h3">
-                <p className="mt-3 max-w-[44ch] text-small text-on-field-muted">
-                  Our own demo vault, read at <ReadAt report={report} />.{" "}
-                  <Link href={`/c/${report.contract}`} className="text-on-field underline">
-                    Full report
-                  </Link>
-                </p>
-              </VerdictWords>
-            </Swap>
-          </section>
-          </div>
-        </div>
+        </Stage>
         <TheSwap />
         <Census />
         <How />
@@ -81,14 +66,14 @@ function TheSwap() {
           </Step>
           <Step
             title="The admin signs once"
-            rig={<Rig id="step-2" state={onePin} lifted className={panel} />}
+            rig={<Rig id="step-2" state={onePin} lifted className={`${panel} story-pull`} />}
             href={tx("The admin replaces the code")}
           >
             The vault now runs other code. Its address is the same, so nothing looks different.
           </Step>
           <Step
             title="The new code takes it"
-            rig={<Rig id="step-3" state={onePin} swapped className={panel} />}
+            rig={<Rig id="step-3" state={onePin} swapped className={`${panel} story-swap`} />}
             href={tx("The new code empties the vault")}
           >
             All 500 XLM go to the admin. The code Alice read no longer matters.
@@ -104,7 +89,7 @@ const panel = "block h-auto w-full";
 
 function Step({ title, rig, href, children }: { title: string; rig: ReactNode; href: string; children: ReactNode }) {
   return (
-    <li className="grid grid-cols-[7.5rem_1fr] gap-x-5 border-t border-field-line/40 pt-5 lg:block">
+    <li className="story grid grid-cols-[7.5rem_1fr] gap-x-5 border-t border-field-line/40 pt-5 lg:block">
       <div className="lg:max-w-[20rem]">{rig}</div>
       <div className="lg:mt-5">
         <h3 className="text-h3">{title}</h3>

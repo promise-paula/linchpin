@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Besley, Spline_Sans_Mono } from "next/font/google";
+import { Besley, Cabin, Spline_Sans_Mono } from "next/font/google";
 import site from "@/lib/site.json";
 import "./globals.css";
 
 const besley = Besley({ subsets: ["latin"], variable: "--font-besley" });
+const cabin = Cabin({ subsets: ["latin"], variable: "--font-cabin" });
 const splineMono = Spline_Sans_Mono({ subsets: ["latin"], weight: "400", variable: "--font-spline-mono" });
 
 // Absolute URLs for the link-preview image: production, each Vercel preview, and locally.
@@ -23,7 +24,7 @@ export const viewport: Viewport = { themeColor: site.themeColor };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${besley.variable} ${splineMono.variable}`}>
+    <html lang="en" className={`${besley.variable} ${cabin.variable} ${splineMono.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

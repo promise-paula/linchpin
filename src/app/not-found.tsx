@@ -1,17 +1,20 @@
-import Link from "next/link";
-import { ReportShell } from "@/components/report";
+import { AddressForm } from "@/components/address-form";
+import { Machine } from "@/components/machine";
+import { ReportShell, Stage } from "@/components/report";
 
 export default function NotFound() {
   return (
     <ReportShell>
-      <div className="bg-field text-on-field">
-        <div className="gutter py-16">
-          <h1 className="text-h1">There&rsquo;s no page here.</h1>
-          <Link href="/" className="mt-4 inline-flex min-h-11 items-center underline">
-            Go to the start
-          </Link>
-        </div>
-      </div>
+      <Stage
+        machine={
+          <Machine id="lost" state={{ kind: "unseen" }} figure={null}>
+            <h1 className="max-w-[18ch] text-h2">There&rsquo;s no page here.</h1>
+            <p className="mt-2 max-w-[48ch] text-on-field-muted">The link may be old, or missing a few characters.</p>
+          </Machine>
+        }
+      >
+        <AddressForm label="Check a contract instead" />
+      </Stage>
     </ReportShell>
   );
 }

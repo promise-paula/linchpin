@@ -1,8 +1,8 @@
 {
   "contract": "CAQQ4ZA77LYNOZ2L63S6ESQPBSSIGXOB3CGDORHTCZ7TBD45F7XQGSAL",
   "network": "testnet",
-  "ledger": 6391691,
-  "readAt": "2026-12-22T23:28:36.128Z",
+  "ledger": 6392178,
+  "readAt": "2026-12-23T00:09:08.444Z",
   "codeHash": "8153bcc66948d14cdafd23a39778c3e4d61b8d5c5e4df7ac2f932f44c85d42c8",
   "routes": [
     {
@@ -21,6 +21,32 @@
             }
           ],
           "signaturesNeeded": 1
+        }
+      ],
+      "auth": [
+        {
+          "credentials": {
+            "address_v2": {
+              "address": "GCPQQI2HNGAS2S2SKD3TG4OFOOEZHJC3XBBFJB26V7QS3UMLKTJ5PK7K",
+              "nonce": "6659157199478911103",
+              "signature_expiration_ledger": 0,
+              "signature": "void"
+            }
+          },
+          "root_invocation": {
+            "function": {
+              "contract_fn": {
+                "contract_address": "CAQQ4ZA77LYNOZ2L63S6ESQPBSSIGXOB3CGDORHTCZ7TBD45F7XQGSAL",
+                "function_name": "upgrade",
+                "args": [
+                  {
+                    "bytes": "8153bcc66948d14cdafd23a39778c3e4d61b8d5c5e4df7ac2f932f44c85d42c8"
+                  }
+                ]
+              }
+            },
+            "sub_invocations": []
+          }
         }
       ]
     }

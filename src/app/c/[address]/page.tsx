@@ -7,7 +7,7 @@ import { read } from "@/lib/read";
 import standing from "@/data/standing.json";
 
 export function generateStaticParams() {
-  return [standing.vault.contract, standing.guard.contract, ...examples.map((e) => e.address)].map((address) => ({ address }));
+  return [standing.guard.contract, ...examples.map((e) => e.address)].map((address) => ({ address }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/c/[address]">): Promise<Metadata> {

@@ -31,6 +31,8 @@ export type Route = {
   /** Unix seconds, when the contract itself announced the earliest finish. */
   earliest: number | null;
   authorities: Authority[];
+  /** What the network asked to be signed, exactly as it answered. */
+  auth: unknown[];
 };
 
 export type Verdict =

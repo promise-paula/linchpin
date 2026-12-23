@@ -102,6 +102,7 @@ async function findRoutes(
       effect: replaces ? "replaces" : "starts",
       earliest: replaces ? null : outcome.earliest,
       authorities,
+      auth: outcome.auth,
     });
   };
 

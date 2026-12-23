@@ -11,7 +11,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
       <main className="gutter py-16">
         <h1 className="text-h1">Something broke on our side.</h1>
         <p className="mt-2 max-w-[48ch] text-on-field-muted">The contract is fine. Try again, and if it keeps happening, tell us on GitHub.</p>
-        <button type="button" onClick={() => retry()} className="button button-pin mt-6">
+        <button type="button" onClick={() => retry()} className="key mt-6">
           Try again
         </button>
       </main>

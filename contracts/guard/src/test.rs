@@ -145,3 +145,35 @@ fn the_demo_vault_type_matches_the_deployed_file() {
     let env = Env::default();
     let _ = env.register(Vault, (Address::generate(&env), Address::generate(&env)));
 }
+
+/// The snippet the site offers to other contracts, word for word.
+mod snippet {
+    use soroban_sdk::{contract, contractimpl, vec, Address, BytesN, Env, IntoVal, Symbol};
+
+    #[contract]
+    pub struct Wallet;
+
+    #[contractimpl]
+    impl Wallet {
+        pub fn check(env: Env, guard: Address, target: Address, reviewed: BytesN<32>) {
+            let running: BytesN<32> = env.invoke_contract(
+                &guard,
+                &Symbol::new(&env, "code_of"),
+                vec![&env, target.into_val(&env)],
+            );
+            assert!(running == reviewed, "this code was not reviewed");
+        }
+    }
+}
+
+#[test]
+fn the_published_snippet_accepts_reviewed_code_and_refuses_replaced_code() {
+    let s = scene();
+    let wallet = snippet::WalletClient::new(&s.env, &s.env.register(snippet::Wallet, ()));
+    let reviewed = s.guard.code_of(&s.vault);
+    wallet.check(&s.guard.address, &s.vault, &reviewed);
+    s.replace_code();
+    assert!(wallet
+        .try_check(&s.guard.address, &s.vault, &reviewed)
+        .is_err());
+}

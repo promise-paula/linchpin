@@ -46,7 +46,7 @@ function ledgerOf(world: World): Ledger & { calls: string[] } {
 }
 
 const vault = { executable: { kind: "wasm", hash: HASH } as const, code: VAULT };
-const replaces = (id: string, ...authorizers: string[]): Simulation => ({ ok: true, authorizers, replaced: [id], earliest: null });
+const replaces = (id: string, ...authorizers: string[]): Simulation => ({ ok: true, authorizers, auth: [], replaced: [id], earliest: null });
 const oneKey: AccountState = { threshold: 0, signers: [{ key: ADMIN, weight: 1 }] };
 
 describe("reading code", () => {
@@ -91,7 +91,7 @@ describe("inspect", () => {
     const ledger = ledgerOf({
       contracts: { [TARGET]: vault },
       accounts: { [ADMIN]: oneKey },
-      simulate: () => ({ ok: true, authorizers: [ADMIN], replaced: [], earliest: 2_000_000_000 }),
+      simulate: () => ({ ok: true, authorizers: [ADMIN], auth: [], replaced: [], earliest: 2_000_000_000 }),
     });
     const report = await inspect(ledger, TARGET);
     expect(report.verdict).toMatchObject({ kind: "signatures", count: 1, effect: "starts" });
