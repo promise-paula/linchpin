@@ -90,7 +90,7 @@ We publish totals and not names. A list of single-key contracts would help a thi
 
 **Who would use it.** The Stellar Development Foundation's own [DeFi security standards](https://stellar.org/blog/ecosystem/stellar-defi-security-standards-and-best-practices) warn about "an upgrade path that can replace the contract logic users are trusting", and ask teams for "multisig with meaningful thresholds". Until now a depositor could not check whether a team had done it without reading the code and the ledger by hand. A team can also put `--at-least 2` in its build, so the answer never slips back to one.
 
-**What is new.** The Stellar tools we found either rehearse an upgrade you are about to make or list admins collected by hand. Linchpin starts from any deployed contract, with no source code and no help from its team, and gets the answer by running the contract's own upgrade function against the live network. We found no other tool that does this.
+**What is new.** The Stellar tools we found rehearse an upgrade you are about to make, report who signed upgrades that already happened, or list admins collected by hand. Linchpin answers before anything happens, for any deployed contract, even one that has never been upgraded. It needs no source code and no help from the team, because it simulates the contract's own upgrade function against the live network. We found no other tool that does this.
 
 **What it needs from Stellar.** Simulation that records which addresses must authorize a call, the `executable_update` event, interfaces stored on the ledger, and accounts with weighted signers. The answer depends on all four.
 
